@@ -25,6 +25,8 @@ h1{
     display: flex;
     align-items: center;
     justify-content: center;
+    font-weight: bold;
+    font-size: 25px;
 }
 
 .first-second {
@@ -35,6 +37,8 @@ h1{
     display: flex;
     align-items: center;
     justify-content: center;
+    font-weight: bold;
+    font-size: 25px;
 }
 
 .buttons {

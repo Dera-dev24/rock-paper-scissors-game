@@ -10,28 +10,91 @@
         <h1>ROCK PAPER SCISSORS WARS</h1>
         <div class = "first">
             <div class = "first-one">
-                <p>Player-Score:</p>
-                <div class = "PS"></div>
+                
             </div>
             <div class = "first-second">
-                <p>Computer-Score:</p>
-                <div class = "CS"></div>
+                
             </div>
         </div>
         <div class = "buttons">
-        <button id = "rock">ROCK</button>
-        <button id = "paper">PAPER</button>
-        <button id = "scissors">SCISSORS</button>
+        <button class = "rock">ROCK</button>
+        <button class = "paper">PAPER</button>
+        <button class = "scissors">SCISSORS</button>
         </div>
         <p class = "last">Choose Your tool wisely!!!</p>
         </div>
         <script>
-        function getComputerChoice(choice1, choice2, choice3) {
-            let random = [Math.floor(Math.random() * ("choice1", "choice2", "choice3").length)];
-            return random;
+
+            
+
+            let rock = document.querySelector(".rock");
+            let paper = document.querySelector(".paper");
+            let scissors = document.querySelector(".scissors");
+            let arr = ["Rock", "Paper", "Scissors"];
+            let computerScore = 0;
+            let playerScore = 0;
+            let i = 0;
+            let computerS = document.querySelector(".first-one");
+            let playerS = document.querySelector(".first-second");
+
+        function getComputerChoice(arrs) {
+            let random = Math.floor(Math.random() * 3);
+            if(random === 0){
+                return arrs[0];
+            }else if(random === 1){
+                return arrs[1];
+            }else if(random === 2){
+                return arrs[2];
+            }
         }
-console.log(getComputerChoice("Rock", "Paper", "Scissors"));
         
+    
+        function rounds(choice){
+            
+            let computerChoice = getComputerChoice(arr);
+            if (computerChoice === choice){
+            alert("This is a draw");
+            }else if ((choice == "Rock" && computerChoice == "Scissors") ||
+                      (choice == "Paper" && computerChoice == "Rock") ||
+                      (choice == "Scissors" && computerChoice == "Paper")){
+                        playerScore ++;
+                        i++
+                      }
+                      else{
+                        computerScore ++;
+                        i++
+                      }
+        playerS.textContent = `PlayerScore: ${playerScore}`;
+        computerS.textContent = `ComputerScore: ${computerScore}`;
+
+        if(i === 5){
+        if (computerScore < playerScore){
+        
+        alert(`Game Over!!
+        Player: ${playerScore} VS Computer: ${computerScore}.
+        hurraay!!! we won and prevented an AI apocalypse`);
+        
+        
+       } else if(computerScore > playerScore){
+        
+        alert(`Game Over!!
+        Player: ${playerScore} VS Computer: ${computerScore}.
+        Finally we can harvest the human brains and tap further into our potential.`);
+        
+       }
+       computerScore = 0;
+        playerScore = 0;
+        i = 0;
+    }
+        }
+    
+
+
+        
+       rock.addEventListener("click", () => rounds("Rock"));
+            paper.addEventListener("click", () => rounds("Paper"));
+            scissors.addEventListener("click", () => rounds("Scissors"));
+       
         </script>
     </body>
 </html>
